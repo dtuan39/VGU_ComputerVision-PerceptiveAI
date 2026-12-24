@@ -1,905 +1,404 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Computer Vision &amp; Perceptive AI's Coursework — Nguyễn Đăng Tuấn (21026044) </title>
-  <style>
-    :root {
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --bg-hero: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1d4ed8 100%);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --border: #e2e8f0;
-      --badge-done-bg: #dcfce7;
-      --badge-done-text: #166534;
-      --badge-progress-bg: #fef3c7;
-      --badge-progress-text: #92400e;
-      --badge-upcoming-bg: #f1f5f9;
-      --badge-upcoming-text: #475569;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-      --radius: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Hero Header */
-    header {
-      background: var(--bg-hero);
-      color: #ffffff;
-      padding: 2rem 1.5rem 2rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .course-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #e0e7ff;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-    }
-
-    header h1 {
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 0.75rem;
-    }
-
-    header p.subtitle {
-      font-size: 1.05rem;
-      color: #cbd5e1;
-      max-width: 680px;
-      margin-bottom: 1.75rem;
-    }
-
-    .student-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem 1.75rem;
-      font-size: 0.92rem;
-      color: #e2e8f0;
-    }
-
-    .student-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .github-profile-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background-color: #ffffff;
-      color: #0f172a;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-
-    .github-profile-btn:hover {
-      background-color: #f1f5f9;
-      transform: translateY(-1px);
-    }
-
-    /* Main Content */
-    main {
-      flex: 1;
-      padding: 2rem 1.5rem 2rem;
-    }
-
-    /* Deliverables Overview Strip */
-    .deliverables-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.85rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      margin-bottom: 2.75rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .deliverable-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      padding-right: 0.75rem;
-      border-right: 1px solid var(--border);
-    }
-
-    .deliverable-item:last-child {
-      border-right: none;
-      padding-right: 0;
-    }
-
-    .deliverable-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .deliverable-desc {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.75rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header h2 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .section-header p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* 2x2 Assignment Grid */
-    .assignments-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .assignment-num {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-    }
-
-    .meta-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
-      background: var(--badge-upcoming-bg);
-      color: var(--badge-upcoming-text);
-      white-space: nowrap;
-    }
-
-    .card p {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.15rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .tag {
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: #f1f5f9;
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
-    }
-
-    /* 2x2 Grid for the 4 Submission Deliverables */
-    .card-actions {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.55rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 0.55rem 0.75rem;
-      border-radius: 8px;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--text-primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent);
-    }
-
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: #f8fafc;
-      border-color: #94a3b8;
-      color: var(--accent);
-    }
-
-    .btn.disabled {
-      opacity: 0.5;
-      pointer-events: auto;
-      cursor: not-allowed;
-    }
-    
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 1.75rem 1.5rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    .assignments-section {
-      margin-top: 2rem;
-    }
-
-    .group-card {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 2rem;
-      align-items: stretch;
-    }
-
-    .group-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .teammates-panel {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .teammates-panel h4 {
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 0.85rem;
-    }
-
-    .teammate-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .teammate-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.6rem 0.85rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      text-decoration: none;
-      color: var(--text-primary);
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: border-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
-    }
-
-    .teammate-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateX(3px);
-    }
-
-    .teammate-meta {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .teammate-id {
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    @media (max-width: 900px) {
-      .deliverables-bar {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .deliverable-item:nth-child(2) {
-        border-right: none;
-        padding-right: 0;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .assignments-grid {
-        grid-template-columns: 1fr;
-      }
-      .group-card {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .deliverables-bar {
-        grid-template-columns: 1fr;
-      }
-      .deliverable-item {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding-right: 0;
-        padding-bottom: 0.65rem;
-      }
-      .deliverable-item:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Computer Vision &amp; Perceptive AI Coursework — Nguyễn Đăng Tuấn (21026044)</title>
+  <meta name="description" content="Nguyễn Đăng Tuấn’s Computer Vision and Perceptive AI coursework at Vietnamese-German University. Find individual assignments, the group assignment, deadlines and submission links.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/theme.js"></script>
 </head>
 <body>
+  <a class="skip" href="#assignments">Skip to assignments</a>
+  <span id="new-tab" hidden>Opens in a new tab</span>
+  <!-- Reusable icons -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="icon-library">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path d="M20.8 13.1A9 9 0 0 1 10.9 3.2a9 9 0 1 0 9.9 9.9Z"/>
+    </symbol>
+    <symbol id="user" viewBox="0 0 24 24">
+      <circle cx="12" cy="7.5" r="4.25"/><path d="M4.5 20.5v-1a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v1"/>
+    </symbol>
+    <symbol id="id-card" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+      <circle cx="8.25" cy="10.5" r="1.75"/><path d="M5.25 15.25a3.25 3.25 0 0 1 6 0M14.5 10H19m-4.5 4h3"/>
+    </symbol>
+    <symbol id="team" viewBox="0 0 24 24">
+      <circle cx="9" cy="7.5" r="4"/><path d="M2 20.5v-1.25a4.75 4.75 0 0 1 4.75-4.75h4.5A4.75 4.75 0 0 1 16 19.25v1.25M16 3.8a4 4 0 0 1 0 7.55m2.5 3.35a4.7 4.7 0 0 1 3.5 4.55v1.25"/>
+    </symbol>
+    <symbol id="notebook" viewBox="0 0 24 24">
+      <rect x="5" y="2.5" width="15" height="19" rx="2.5"/><path d="M3 7h4m-4 5h4m-4 5h4m4-10h5m-5 4h3"/>
+    </symbol>
+    <symbol id="calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4m8-4v4"/>
+    </symbol>
+    <symbol id="link" viewBox="0 0 24 24">
+      <path d="M10 13.9a4.9 4.9 0 0 0 7.1.1l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 10.1a4.9 4.9 0 0 0-7.1-.1l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 6.5v6l4 2.25"/>
+    </symbol>
+    <symbol id="page" viewBox="0 0 24 24">
+      <rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M3 9h18M9 9v11"/>
+    </symbol>
+    <symbol id="report" viewBox="0 0 24 24">
+      <path d="M13.5 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM13.5 3v6H20M8.5 13h7m-7 4h5"/>
+    </symbol>
+    <symbol id="code" viewBox="0 0 24 24">
+      <path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/>
+    </symbol>
+    <symbol id="video" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="3"/>
+      <path fill="currentColor" stroke="none" d="M10 8.2 16 12l-6 3.8Z"/>
+    </symbol>
+  </svg>
 
-<!-- ================= HERO SECTION ================= -->
-<header>
-  <div class="container">
-    <div class="course-pill">Coursework &bull; MCS 2026</div>
-    <h1>Computer Vision &amp; Perceptive AI</h1>
-    <p class="subtitle">
-      A centralized directory of coursework.
-    </p>
-    <div class="student-meta">
-      <span><strong>Student:</strong> Nguyễn Đăng Tuấn</span>
-      <span><strong>Student ID:</strong> 21026044</span>
-      <span><strong>University:</strong> Vietnamese-German University</span>
-      <a class="github-profile-btn" href="https://github.com/dtuan39" target="_blank" rel="noopener noreferrer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-        </svg>
-        GitHub Profile
-      </a>
-    </div>
-  </div>
-</header>
-
-<main>
-  <div class="container">
-    <!-- ================= GROUP PROJECT SECTION ================= -->
-    <section class="group-section">
-      <div class="section-header">
-        <div>
-          <h2>Group Assignment</h2>
-          <p>Collaborative team project hosted on this repository with links to all group members.</p>
+  <header id="overview" tabindex="-1">
+    <div class="topbar">
+      <div class="wrap bar">
+        <div class="identity">
+          <a class="brand" href="#overview">
+            <svg viewBox="0 0 36 36" aria-hidden="true" fill="none">
+              <path d="M3 11V6a3 3 0 0 1 3-3h5m14 0h5a3 3 0 0 1 3 3v5m0 14v5a3 3 0 0 1-3 3h-5m-14 0H6a3 3 0 0 1-3-3v-5"
+                    stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M3 18q15-19 30 0Q18 37 3 18Z" fill="currentColor"/>
+              <circle cx="18" cy="18" r="6" fill="white"/>
+              <circle cx="18" cy="18" r="3.75" fill="currentColor"/>
+            </svg>
+            Coursework
+          </a>
+          <span class="year">MCS 2026</span>
+        </div>
+        <nav class="jump" aria-label="Assignments">
+          <a href="#group">Group Assignment</a>
+          <a href="#individual">Individual Assignments</a>
+        </nav>
+        <div class="tools">
+          <a class="github" title="GitHub Profile" href="https://github.com/dtuan39" target="_blank"
+             rel="noopener noreferrer" aria-describedby="new-tab">
+            <svg class="icon" aria-hidden="true"><use href="#github"/></svg>
+            <span>GitHub Profile</span>
+          </a>
+          <button type="button" class="theme" hidden aria-label="Dark mode" aria-pressed="false">
+            <svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg>
+            <svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg>
+          </button>
         </div>
       </div>
+    </div>
+    <div class="hero">
+      <div class="wrap hero-layout">
+        <div class="intro">
+          <p class="university">Vietnamese-German University</p>
+          <h1>Computer Vision <span>&amp; Perceptive AI</span></h1>
+          <p class="person">
+            <span class="student" lang="vi">
+              <svg class="icon" aria-hidden="true"><use href="#user"/></svg>
+              Nguyễn Đăng Tuấn
+            </span>
+            <span class="student-id">
+              <svg class="icon" aria-hidden="true"><use href="#id-card"/></svg>
+              Student ID 21026044
+            </span>
+          </p>
+        </div>
 
-      <article class="card group-card">
-        <!-- Left: Hosted Group Deliverables -->
-        <div class="group-info">
-          <div>
-            <div class="card-top">
-              <span class="assignment-num">Durian Leaf Disease Recognition</span>
-              <span class="meta-pill">Due 2 March 2027</span>
+        <!-- A fixed projection of the Stanford Bunny, credited in the footer. -->
+        <div class="scan" aria-hidden="true">
+          <img src="assets/scan-grid.svg" alt="">
+          <img class="model" src="assets/stanford-bunny.webp" alt="">
+          <img src="assets/scan-markers.svg" alt="">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- To publish a pending resource, move its commented href into the adjacent
+       opening <a> tag. Update the URL or video ID first. No script is required. -->
+  <main class="wrap" id="assignments" tabindex="-1">
+    <section id="group" aria-labelledby="group-title" tabindex="-1">
+      <h2 class="section-title" id="group-title">
+        <svg class="icon" aria-hidden="true"><use href="#team"/></svg>
+        Group Assignment
+      </h2>
+      <article class="project" aria-labelledby="project-name">
+        <div class="project-info">
+          <div class="topic">
+            <div class="badge leaf" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M10 31C3 9 23 13 33 5c1 18-4 30-23 26Z" fill="currentColor" fill-opacity=".1"/>
+                <path d="M5 36C13 26 21 23 28 13M13 27l1-8m0 8 9 .2m-3-6 .3-5.5m.3 5.5 6-.6"/>
+              </svg>
             </div>
-
-            <p>
-              Joint group submission containing the detailed GitHub Pages results, VGU record summary PDF,
-              reproducible training/evaluation repository, and 10-minute presentation video.
-            </p>
+            <div>
+              <h3 id="project-name">Durian Leaf Disease Recognition</h3>
+              <p class="deadline">
+                <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>
+                <time datetime="2027-03-02">Due 2 March 2027</time>
+              </p>
+            </div>
           </div>
-
-          <div class="card-actions">
-            <!-- 1. RESULTS (GitHub Pages) -->
-            <a class="btn btn-primary" href="https://dtuan39.github.io/durian-leaf-disease-recognition/"
-               title="GitHub Pages: Data, methods, measurements &amp; comparison"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="3" y1="9" x2="21" y2="9"></line>
-                <line x1="9" y1="21" x2="9" y2="9"></line>
-              </svg>
-              Topic proposal
+          <p class="summary">Our group submission includes results on GitHub Pages, a PDF summary for VGU,
+            reproducible training and evaluation code, and a 10-minute presentation.</p>
+          <div class="resources">
+            <a class="resource" href="https://dtuan39.github.io/durian-leaf-disease-recognition/"
+               target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
+              <svg class="icon" aria-hidden="true"><use href="#page"/></svg>Topic proposal
             </a>
-
-            <!-- 2. PDF REPORT (VGU Record) -->
-<!--            href="https://github.com/dtuan39/cv-group-project/blob/main/report.pdf"-->
-            <a class="btn btn-secondary disabled"
-               title="Short PDF summary for VGU record"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              PDF Report
+            <span class="pending-label" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Pending</span>
+            <!-- href="https://github.com/dtuan39/cv-group-project/blob/main/report.pdf" -->
+            <a class="resource" title="Short PDF summary for VGU record">
+              <svg class="icon" aria-hidden="true"><use href="#report"/></svg>PDF Report<span class="sr-only unavailable"> (pending)</span>
             </a>
-
-            <!-- 3. CODE (GitHub Repository) -->
-<!--            href="https://github.com/dtuan39/cv-group-project"-->
-            <a class="btn btn-secondary disabled"
-               title="GitHub Repository: Clone and rerun instructions"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd"
-                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              Code
+            <!-- href="https://github.com/dtuan39/cv-group-project" -->
+            <a class="resource" title="GitHub Repository: Clone and rerun instructions">
+              <svg class="icon" aria-hidden="true"><use href="#code"/></svg>Code<span class="sr-only unavailable"> (pending)</span>
             </a>
-
-            <!-- 4. VIDEO (~10 min YouTube Presentation) -->
-<!--            href="https://www.youtube.com/watch?v=GROUP_VIDEO_ID"-->
-            <a class="btn btn-secondary disabled"
-               title="YouTube (~10 min presentation)"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
-                <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>
-              </svg>
-              Video
+            <!-- href="https://www.youtube.com/watch?v=GROUP_VIDEO_ID" -->
+            <a class="resource" title="YouTube (~10 min presentation)">
+              <svg class="icon" aria-hidden="true"><use href="#video"/></svg>Video<span class="sr-only unavailable"> (pending)</span>
             </a>
           </div>
         </div>
 
-        <!-- Right: 3 Teammates Links -->
-        <div class="teammates-panel">
-          <div>
-            <h4>Team Members</h4>
-            <ul class="teammate-list">
-              <li>
-                <a class="teammate-link" href="https://thanhhoang4869.github.io/vgu-computer-vision/" target="_blank"
-                   rel="noopener noreferrer">
-                  <div class="teammate-meta">
-                    <span>Hoàng Như Thanh</span>
-                    <span class="teammate-id">ID: 21026043</span>
-                  </div>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                       aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a class="teammate-link" href="https://quoccuong1109.github.io/" target="_blank"
-                   rel="noopener noreferrer">
-                  <div class="teammate-meta">
-                    <span>Trần Quốc Cường</span>
-                    <span class="teammate-id">ID: 21026027</span>
-                  </div>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                       aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a class="teammate-link" href="https://nttuananh2004.github.io/" target="_blank"
-                   rel="noopener noreferrer">
-                  <div class="teammate-meta">
-                    <span>Nguyễn Trần Tuấn Anh</span>
-                    <span class="teammate-id">ID: 21026034</span>
-                  </div>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                       aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              </li>
-            </ul>
-          </div>
+        <div class="team">
+          <h4>Team Members</h4>
+          <ul role="list">
+            <li>
+              <a class="member" href="https://thanhhoang4869.github.io/vgu-computer-vision/" target="_blank"
+                 rel="noopener noreferrer" aria-describedby="new-tab">
+                <span class="initials" aria-hidden="true">NT</span>
+                <span>
+                  <span class="name" lang="vi">Hoàng Như Thanh</span>
+                  <span class="member-id">ID 21026043</span>
+                </span>
+                <svg class="icon" aria-hidden="true"><use href="#link"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="member" href="https://quoccuong1109.github.io/" target="_blank"
+                 rel="noopener noreferrer" aria-describedby="new-tab">
+                <span class="initials" aria-hidden="true">QC</span>
+                <span>
+                  <span class="name" lang="vi">Trần Quốc Cường</span>
+                  <span class="member-id">ID 21026027</span>
+                </span>
+                <svg class="icon" aria-hidden="true"><use href="#link"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="member" href="https://nttuananh2004.github.io/" target="_blank"
+                 rel="noopener noreferrer" aria-describedby="new-tab">
+                <span class="initials" aria-hidden="true">TA</span>
+                <span>
+                  <span class="name" lang="vi">Nguyễn Trần Tuấn Anh</span>
+                  <span class="member-id">ID 21026034</span>
+                </span>
+                <svg class="icon" aria-hidden="true"><use href="#link"/></svg>
+              </a>
+            </li>
+          </ul>
         </div>
       </article>
     </section>
 
-    <!-- ================= INDIVIDUAL ASSIGNMENTS SECTION ================= -->
-    <section class="assignments-section">
-      <div class="section-header">
-        <div>
-          <h2>Individual Assignments</h2>
-          <p>Four submissions (I1–I4), each with GitHub Pages results, VGU summary PDF, reproducible repository, and ~10-minute video.</p>
-        </div>
-      </div>
-
-      <div class="assignments-grid">
-
+    <section id="individual" aria-labelledby="individual-title" tabindex="-1">
+      <h2 class="section-title" id="individual-title">
+        <svg class="icon" aria-hidden="true"><use href="#notebook"/></svg>
+        Individual Assignments
+      </h2>
+      <p class="guidance">Each submission includes results on GitHub Pages, a PDF summary for VGU, reproducible code and a 10-minute video.</p>
+      <div class="assignments">
         <!-- ASSIGNMENT 1 (I1) -->
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="assignment-num">I1 &bull; Image Classification</span>
-              <span class="meta-pill">Due 7 Jan 2027</span>
-            </div>
-            <p>
-              Preprocessed MNIST, Fashion-MNIST, or CIFAR-10 splits trained from scratch in PyTorch across four architectures: Softmax linear classifier, MLP, CNN, and Vision Transformer. Evaluated via confusion matrix, accuracy, precision, recall, and F1-score.
-            </p>
-            <div class="tags">
-              <span class="tag">PyTorch</span>
-              <span class="tag">Linear &amp; MLP</span>
-              <span class="tag">CNN &amp; ViT</span>
+        <article class="assignment" aria-labelledby="i1">
+          <div class="topic">
+            <span class="badge" aria-hidden="true">I1</span>
+            <div>
+              <h3 id="i1"><span class="sr-only">I1 · </span>Image Classification</h3>
+              <p class="deadline">
+                <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>
+                <time datetime="2027-01-07">Due 7 Jan 2027</time>
+              </p>
             </div>
           </div>
-          <div class="card-actions">
-<!--            href="https://dtuan39.github.io/cv-assignment-01/"-->
-            <a class="btn btn-primary disabled"
-               title="GitHub Pages: Data, methods, measurements &amp; comparison"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="3" y1="9" x2="21" y2="9"></line>
-                <line x1="9" y1="21" x2="9" y2="9"></line>
-              </svg>
-              Results
+          <p class="summary">
+            Compare a softmax linear classifier, an MLP, a CNN and a Vision Transformer trained from scratch
+            in PyTorch on preprocessed MNIST, Fashion-MNIST or CIFAR-10 splits. Evaluate each model using a
+            confusion matrix, accuracy, precision, recall and F1-score.
+          </p>
+          <ul class="tags" role="list" aria-label="Topics">
+            <li>PyTorch</li>
+            <li>Linear &amp; MLP</li>
+            <li>CNN &amp; ViT</li>
+          </ul>
+          <div class="resources">
+            <span class="pending-label" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Pending</span>
+            <!-- href="https://dtuan39.github.io/cv-assignment-01/" -->
+            <a class="resource" title="GitHub Pages: Data, methods, measurements &amp; comparison">
+              <svg class="icon" aria-hidden="true"><use href="#page"/></svg>Results<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://github.com/dtuan39/cv-assignment-01/blob/main/report.pdf"-->
-            <a class="btn btn-secondary disabled"
-               title="Short PDF summary for VGU record"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              PDF Report
+            <!-- href="https://github.com/dtuan39/cv-assignment-01/blob/main/report.pdf" -->
+            <a class="resource" title="Short PDF summary for VGU record">
+              <svg class="icon" aria-hidden="true"><use href="#report"/></svg>PDF Report<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://github.com/dtuan39/cv-assignment-01"-->
-            <a class="btn btn-secondary disabled"
-               title="GitHub Repository: Clone and rerun instructions"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd"
-                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              Code
+            <!-- href="https://github.com/dtuan39/cv-assignment-01" -->
+            <a class="resource" title="GitHub Repository: Clone and rerun instructions">
+              <svg class="icon" aria-hidden="true"><use href="#code"/></svg>Code<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://www.youtube.com/watch?v=ASSIGNMENT_01_VIDEO_ID"-->
-            <a class="btn btn-secondary disabled"
-               title="YouTube (~10 min presentation)"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
-                <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>
-              </svg>
-              Video
+            <!-- href="https://www.youtube.com/watch?v=ASSIGNMENT_01_VIDEO_ID" -->
+            <a class="resource" title="YouTube (~10 min presentation)">
+              <svg class="icon" aria-hidden="true"><use href="#video"/></svg>Video<span class="sr-only unavailable"> (pending)</span>
             </a>
           </div>
         </article>
 
         <!-- ASSIGNMENT 2 (I2) -->
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="assignment-num">I2 &bull; Detection &amp; Segmentation</span>
-              <span class="meta-pill">Due 28 Jan 2027</span>
-            </div>
-            <p>
-              Synthetic multi-object dataset (160&times;160 or 240&times;240 px) with scaling, rotation, translation, and varying occlusion. Benchmarks the three latest YOLO models and RF-DETR (mAP@0.50, mAP@0.50:0.95) plus PyTorch U-Net and UNETR++ (IoU, mIoU, Dice).
-            </p>
-            <div class="tags">
-              <span class="tag">YOLO &amp; RF-DETR</span>
-              <span class="tag">U-Net &amp; UNETR++</span>
-              <span class="tag">Occlusion Analysis</span>
+        <article class="assignment" aria-labelledby="i2">
+          <div class="topic">
+            <span class="badge" aria-hidden="true">I2</span>
+            <div>
+              <h3 id="i2"><span class="sr-only">I2 · </span>Detection &amp; Segmentation</h3>
+              <p class="deadline">
+                <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>
+                <time datetime="2027-01-28">Due 28 Jan 2027</time>
+              </p>
             </div>
           </div>
-          <div class="card-actions">
-<!--            href="https://dtuan39.github.io/cv-assignment-02/"-->
-            <a class="btn btn-primary disabled"
-               title="GitHub Pages: Data, methods, measurements &amp; comparison"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="3" y1="9" x2="21" y2="9"></line>
-                <line x1="9" y1="21" x2="9" y2="9"></line>
-              </svg>
-              Results
+          <p class="summary">
+            Synthetic multi-object dataset (160&times;160 or 240&times;240 px) with scaling, rotation,
+            translation, and varying occlusion. Benchmarks the three latest YOLO models and RF-DETR (mAP@0.50,
+            mAP@0.50:0.95) plus PyTorch U-Net and UNETR++ (IoU, mIoU, Dice).
+          </p>
+          <ul class="tags" role="list" aria-label="Topics">
+            <li>YOLO &amp; RF-DETR</li>
+            <li>U-Net &amp; UNETR++</li>
+            <li>Occlusion Analysis</li>
+          </ul>
+          <div class="resources">
+            <span class="pending-label" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Pending</span>
+            <!-- href="https://dtuan39.github.io/cv-assignment-02/" -->
+            <a class="resource" title="GitHub Pages: Data, methods, measurements &amp; comparison">
+              <svg class="icon" aria-hidden="true"><use href="#page"/></svg>Results<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://github.com/dtuan39/cv-assignment-02/blob/main/report.pdf"-->
-            <a class="btn btn-secondary disabled"
-               title="Short PDF summary for VGU record"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              PDF Report
+            <!-- href="https://github.com/dtuan39/cv-assignment-02/blob/main/report.pdf" -->
+            <a class="resource" title="Short PDF summary for VGU record">
+              <svg class="icon" aria-hidden="true"><use href="#report"/></svg>PDF Report<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://github.com/dtuan39/cv-assignment-02"-->
-            <a class="btn btn-secondary disabled"
-               title="GitHub Repository: Clone and rerun instructions"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd"
-                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              Code
+            <!-- href="https://github.com/dtuan39/cv-assignment-02" -->
+            <a class="resource" title="GitHub Repository: Clone and rerun instructions">
+              <svg class="icon" aria-hidden="true"><use href="#code"/></svg>Code<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://www.youtube.com/watch?v=ASSIGNMENT_02_VIDEO_ID"-->
-            <a class="btn btn-secondary disabled"
-               title="YouTube (~10 min presentation)"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
-                <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>
-              </svg>
-              Video
+            <!-- href="https://www.youtube.com/watch?v=ASSIGNMENT_02_VIDEO_ID" -->
+            <a class="resource" title="YouTube (~10 min presentation)">
+              <svg class="icon" aria-hidden="true"><use href="#video"/></svg>Video<span class="sr-only unavailable"> (pending)</span>
             </a>
           </div>
         </article>
 
         <!-- ASSIGNMENT 3 (I3) -->
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="assignment-num">I3 &bull; Action Recognition</span>
-              <span class="meta-pill">Due 18 Feb 2027</span>
-            </div>
-            <p>
-              Fixed-length normalized skeleton sequences (&ge;5 actions) extracted with a pretrained pose estimator and modeled in PyTorch using MLP, 1D CNN (TCN), LSTM/GRU, and Transformer encoder. Includes parameter/latency benchmarks and a real-time sliding-window video stream app.
-            </p>
-            <div class="tags">
-              <span class="tag">Skeleton Pose</span>
-              <span class="tag">TCN / RNN / Transformer</span>
-              <span class="tag">Real-Time App</span>
+        <article class="assignment" aria-labelledby="i3">
+          <div class="topic">
+            <span class="badge" aria-hidden="true">I3</span>
+            <div>
+              <h3 id="i3"><span class="sr-only">I3 · </span>Action Recognition</h3>
+              <p class="deadline">
+                <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>
+                <time datetime="2027-02-18">Due 18 Feb 2027</time>
+              </p>
             </div>
           </div>
-          <div class="card-actions">
-<!--            href="https://dtuan39.github.io/cv-assignment-03/"-->
-            <a class="btn btn-primary disabled"
-               title="GitHub Pages: Data, methods, measurements &amp; comparison"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="3" y1="9" x2="21" y2="9"></line>
-                <line x1="9" y1="21" x2="9" y2="9"></line>
-              </svg>
-              Results
+          <p class="summary">
+            Fixed-length normalized skeleton sequences (&ge;5 actions) extracted with a pretrained pose
+            estimator and modeled in PyTorch using MLP, 1D CNN (TCN), LSTM/GRU, and Transformer encoder.
+            Includes parameter/latency benchmarks and a real-time sliding-window video stream app.
+          </p>
+          <ul class="tags" role="list" aria-label="Topics">
+            <li>Skeleton Pose</li>
+            <li>TCN / RNN / Transformer</li>
+            <li>Real-Time App</li>
+          </ul>
+          <div class="resources">
+            <span class="pending-label" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Pending</span>
+            <!-- href="https://dtuan39.github.io/cv-assignment-03/" -->
+            <a class="resource" title="GitHub Pages: Data, methods, measurements &amp; comparison">
+              <svg class="icon" aria-hidden="true"><use href="#page"/></svg>Results<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://github.com/dtuan39/cv-assignment-03/blob/main/report.pdf"-->
-            <a class="btn btn-secondary disabled"
-               title="Short PDF summary for VGU record"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              PDF Report
+            <!-- href="https://github.com/dtuan39/cv-assignment-03/blob/main/report.pdf" -->
+            <a class="resource" title="Short PDF summary for VGU record">
+              <svg class="icon" aria-hidden="true"><use href="#report"/></svg>PDF Report<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://github.com/dtuan39/cv-assignment-03"-->
-            <a class="btn btn-secondary disabled"
-               title="GitHub Repository: Clone and rerun instructions"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd"
-                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              Code
+            <!-- href="https://github.com/dtuan39/cv-assignment-03" -->
+            <a class="resource" title="GitHub Repository: Clone and rerun instructions">
+              <svg class="icon" aria-hidden="true"><use href="#code"/></svg>Code<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://www.youtube.com/watch?v=ASSIGNMENT_03_VIDEO_ID"-->
-            <a class="btn btn-secondary disabled"
-               title="YouTube (~10 min presentation)"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
-                <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>
-              </svg>
-              Video
+            <!-- href="https://www.youtube.com/watch?v=ASSIGNMENT_03_VIDEO_ID" -->
+            <a class="resource" title="YouTube (~10 min presentation)">
+              <svg class="icon" aria-hidden="true"><use href="#video"/></svg>Video<span class="sr-only unavailable"> (pending)</span>
             </a>
           </div>
         </article>
 
-        <!-- ASSIGNMENT 4 (I4 - includes exported point cloud in repo) -->
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="assignment-num">I4 &bull; Stereo &amp; 3D Reconstruction</span>
-              <span class="meta-pill">Due 25 Feb 2027</span>
-            </div>
-            <p>
-              Rectified stereo pairs (Middlebury/KITTI) processed via Block Matching (BM) and Semi-Global Block Matching (SGBM) to compute disparity and depth maps, evaluated by disparity MAE and runtime. Exports interactive colored 3D point clouds (PLY/PCD) to the repository.
-            </p>
-            <div class="tags">
-              <span class="tag">BM &amp; SGBM</span>
-              <span class="tag">Disparity &amp; Depth</span>
-              <span class="tag">3D Point Cloud (PLY/PCD)</span>
+        <!-- ASSIGNMENT 4 (I4) -->
+        <article class="assignment" aria-labelledby="i4">
+          <div class="topic">
+            <span class="badge" aria-hidden="true">I4</span>
+            <div>
+              <h3 id="i4"><span class="sr-only">I4 · </span>Stereo &amp; 3D Reconstruction</h3>
+              <p class="deadline">
+                <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>
+                <time datetime="2027-02-25">Due 25 Feb 2027</time>
+              </p>
             </div>
           </div>
-          <div class="card-actions">
-<!--            href="https://dtuan39.github.io/cv-assignment-04/"-->
-            <a class="btn btn-primary disabled"
-               title="GitHub Pages: Data, methods, measurements &amp; comparison"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="3" y1="9" x2="21" y2="9"></line>
-                <line x1="9" y1="21" x2="9" y2="9"></line>
-              </svg>
-              Results
+          <p class="summary">
+            Rectified stereo pairs (Middlebury/KITTI) processed via Block Matching (BM) and Semi-Global Block
+            Matching (SGBM) to compute disparity and depth maps, evaluated by disparity MAE and runtime.
+            Exports interactive colored 3D point clouds (PLY/PCD) to the repository.
+          </p>
+          <ul class="tags" role="list" aria-label="Topics">
+            <li>BM &amp; SGBM</li>
+            <li>Disparity &amp; Depth</li>
+            <li>3D Point Cloud (PLY/PCD)</li>
+          </ul>
+          <div class="resources">
+            <span class="pending-label" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Pending</span>
+            <!-- href="https://dtuan39.github.io/cv-assignment-04/" -->
+            <a class="resource" title="GitHub Pages: Data, methods, measurements &amp; comparison">
+              <svg class="icon" aria-hidden="true"><use href="#page"/></svg>Results<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://github.com/dtuan39/cv-assignment-04/blob/main/report.pdf"-->
-            <a class="btn btn-secondary disabled"
-               title="Short PDF summary for VGU record"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              PDF Report
+            <!-- href="https://github.com/dtuan39/cv-assignment-04/blob/main/report.pdf" -->
+            <a class="resource" title="Short PDF summary for VGU record">
+              <svg class="icon" aria-hidden="true"><use href="#report"/></svg>PDF Report<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://github.com/dtuan39/cv-assignment-04"-->
-            <a class="btn btn-secondary disabled"
-               title="GitHub Repository: Reproducible code &amp; exported point cloud"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd"
-                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              Code
+            <!-- href="https://github.com/dtuan39/cv-assignment-04" -->
+            <a class="resource" title="GitHub Repository: Reproducible code &amp; exported point cloud">
+              <svg class="icon" aria-hidden="true"><use href="#code"/></svg>Code<span class="sr-only unavailable"> (pending)</span>
             </a>
-<!--            href="https://www.youtube.com/watch?v=ASSIGNMENT_04_VIDEO_ID"-->
-            <a class="btn btn-secondary disabled"
-               title="YouTube (~10 min presentation)"
-               target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
-                <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>
-              </svg>
-              Video
+            <!-- href="https://www.youtube.com/watch?v=ASSIGNMENT_04_VIDEO_ID" -->
+            <a class="resource" title="YouTube (~10 min presentation)">
+              <svg class="icon" aria-hidden="true"><use href="#video"/></svg>Video<span class="sr-only unavailable"> (pending)</span>
             </a>
           </div>
         </article>
-
       </div>
     </section>
-  </div>
+  </main>
 
-</main>
-
-<!-- ================= FOOTER ================= -->
-<footer>
-  <div class="container">
-    Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a> &bull;
-    Computer Vision &amp; Perceptive AI Coursework
-  </div>
-</footer>
-
+  <footer>
+    <div class="wrap foot">
+      <p>Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">GitHub Pages</a></p>
+      <p>Stanford Bunny scan by the <a href="https://graphics.stanford.edu/data/3Dscanrep/">Stanford University Computer Graphics Laboratory</a></p>
+      <a href="#overview">Back to top</a>
+    </div>
+  </footer>
 </body>
 </html>

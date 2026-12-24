@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 350"
+     fill="none" stroke="currentColor" color="#3065e7">
+  <style>
+    @media (prefers-color-scheme: dark) { svg { color: #83b1ff; } }
+  </style>
+  <g opacity=".34" stroke-width=".9">
+    <path d="M-10 175h570M265 0v350" stroke-dasharray="3 6"/>
+    <ellipse cx="265" cy="293" rx="199" ry="33"/>
+    <ellipse cx="265" cy="293" rx="234" ry="43" stroke-dasharray="3 6"/>
+    <path d="M102 4v342M428 4v342M32 30h466M32 320h466" opacity=".55"/>
+  </g>
+  <g stroke-width="1.5" opacity=".8">
+    <path d="M102 50V30h20m286 0h20v20m0 250v20h-20m-286 0h-20v-20"/>
+    <path d="M58 88h12m-6-6v12m398 139h12m-6-6v12M27 245h10m-5-5v10M484 63h10m-5-5v10"/>
+  </g>
+  <g stroke-width="1.3" transform="translate(42 301)">
+    <path d="M0 0v-27M0 0l23 10M0 0l-16 14"/>
+    <circle r="2.6" fill="currentColor"/>
+    <g fill="currentColor" font-size="12" font-family="monospace" stroke="none">
+      <text x="-3" y="-32">y</text><text x="27" y="15">x</text><text x="-26" y="21">z</text>
+    </g>
+  </g>
+</svg>
