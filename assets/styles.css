@@ -481,27 +481,31 @@ footer {
 
 /* Keep the resource labels together when the card gets narrower. */
 .project-info, .assignment { container: card / inline-size; }
-@container card (max-width: 37rem) {
+@container card (max-width: 40rem) {
+  .project .resource[href] { padding-inline: .75rem; gap: .4rem; font-size: .875rem; }
+  .project .resource[href]:first-child { margin: 0; }
   .project .resources { column-gap: .7rem; }
   .project .resource[href] ~ .pending-label::before { inset-inline-start: -.55rem; }
 }
-@container card (max-width: 35rem) {
+@container card (max-width: 38rem) {
   .project .resource:not([href]) .icon { display: none; }
+}
+@container card (max-width: 32rem) {
+  .project .resource[href] { flex: 1 0 35%; margin: 0; }
+  .project .resource[href]:first-child { flex-basis: 55%; }
+  .project .resource[href] ~ .pending-label::before { display: none; }
+  .project .resource:not([href]) .icon { display: block; }
+  .project .resources { gap: .85rem 1rem; }
 }
 @container card (max-width: 31rem) {
   .assignment .resources { justify-content: space-between; column-gap: .5rem; }
   .assignment .pending-label { background: none; padding: 0; }
   .assignment .resource { gap: .3rem; }
-  .project .resource[href] { flex-basis: 100%; margin: 0; }
-  .project .resource[href] ~ .pending-label::before { display: none; }
-  .project .resource:not([href]) .icon { display: block; }
-  .project .resources { gap: .85rem 1rem; }
 }
 @container card (max-width: 27.5rem) {
   .assignment .resources { column-gap: .3rem; }
   .assignment .resource:not([href]) .icon { display: none; }
   .assignment .resource:not([href]) { border-inline-start: 1px solid var(--line); padding-inline-start: .5rem; }
-  .project .pending-label { flex-basis: 100%; padding: 0; background: none; }
   .pending-label { color: var(--body); font-weight: 620; }
 }
 @container card (max-width: 22.5rem) {
@@ -512,6 +516,7 @@ footer {
   .project .resources { justify-content: space-between; column-gap: .3rem; }
 }
 @container card (max-width: 17.5rem) {
+  .project .pending-label { flex-basis: 100%; padding: 0; background: none; }
   .project .resource:not([href]) .icon { display: none; }
   .project .resource:not([href]) + .resource:not([href]) {
     padding-inline-start: .8rem;
@@ -524,7 +529,7 @@ footer {
   .project .resource:not([href]) + .resource:not([href]) { border: 0; padding: 0; }
   .project .resource:not([href]) .icon { display: block; }
   .resource[href] { padding-inline: .5rem; width: 100%; }
-  .project .pending-label, .project .resource[href] { flex-basis: auto; }
+  .project .pending-label, .project .resource[href], .project .resource[href]:first-child { flex: none; }
 }
 
 /* Reflow for narrow windows, large text and zoom. */
